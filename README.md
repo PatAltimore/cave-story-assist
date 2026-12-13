@@ -19,6 +19,8 @@ Sister project to doom-assist, wolf3d-assist and zork-assist.
 - `data/en/` — the freeware Windows release with the Aeon Genesis English translation (v1.0.0.6). NXEngine extracts the sprites, sounds and stage tables from `Doukutsu.exe` on first boot.
 - `data/jp-tsc/` — the script (`.tsc`) files from Studio Pixel's original Japanese freeware release (`dou_1006.zip`), used only to build `script-data.json`.
 
+Pinning to a home screen uses the name "Cave Story" and an original 洞 ("cave") icon, set by `web/manifest.webmanifest` and `web/icons/` (regenerate with `python web/icons/make-icons.py`).
+
 ## Controller
 
 Xbox controllers (Bluetooth or USB) and any other pad the browser reports with the "standard" layout work. Press a button on the pad once so the browser exposes it; the name then shows under the game. D-pad or left stick moves, <kbd>A</kbd> jumps and confirms, <kbd>B</kbd>/RT fire, LB/RB change weapon, <kbd>Y</kbd> opens the inventory, View the map, Menu pauses and resumes, and LT rewinds 3 seconds. While a pad is connected the playfield fills the window and the assist panel is an overlay: <kbd>X</kbd> shows or hides it, the right stick scrolls it, and it hides again when you resume playing unless you pin it. A slider sets its opacity. The page polls the Gamepad API and passes a button mask to the engine (`assist_set_pad` in `engine/assist.cpp`).
